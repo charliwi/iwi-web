@@ -346,7 +346,9 @@ button{cursor:pointer}
 @keyframes escribe{0%{stroke-dashoffset:30;opacity:1}15%,80%{stroke-dashoffset:0;opacity:1}95%,100%{stroke-dashoffset:0;opacity:0}}
 .herramientas{display:flex;flex-direction:column;margin-top:22px}
 .tabs{padding:10px 18px 18px!important}
-.tabs button{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1;background:none;border:0;font-family:inherit;cursor:pointer}
+.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;flex:1 1 0;min-width:0;background:none;border:0;font-family:inherit;cursor:pointer}
+.tabs button span{white-space:nowrap}
+.tab-i{flex:none}
 .tabs button span{font-size:11.5px}
 .tab-i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.8;transition:opacity .4s,filter .4s}
 .tab-i .ll{fill:rgba(255,231,184,0);transition:fill .4s}.tab-i .tenue{opacity:.4}
@@ -443,7 +445,7 @@ html.reticula body::after{content:"";position:fixed;top:0;bottom:0;left:max(40px
 #son2{display:none;position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 10px);z-index:20;background:rgba(10,26,16,.4);border:1px solid rgba(242,237,227,.3);color:#F2EDE3;border-radius:20px;font:600 12px var(--f);padding:6px 10px}
 #son2[aria-pressed="true"]{border-color:#F2EDE3}
 /* celular: la presentación es la primera página; «Ver la demo» desliza a la app en pantalla completa (Carlos, 9 dic) */
-.ver,#aPortada{display:none}
+.ver,#aPortada,.nota .logo-pulso{display:none}
 @media (max-width:520px){
   .nota{display:flex!important;flex-direction:column;justify-content:flex-start;position:fixed;inset:0;z-index:9999;padding:calc(30px + env(safe-area-inset-top)) 26px calc(28px + env(safe-area-inset-bottom));overflow-y:auto;
     background:radial-gradient(90% 70% at 70% 60%,#1F4029 0%,#0C1F13 60%,#06110A 100%);color:#F2EDE3;transition:transform .7s cubic-bezier(.65,0,.35,1),opacity .7s}
@@ -451,19 +453,23 @@ html.reticula body::after{content:"";position:fixed;top:0;bottom:0;left:max(40px
   .nota .sello{color:#F2EDE3;font-size:15px}.nota .sello i{color:#A7CBAD;padding:0 .3em}
   .nota h1{font-size:27vw;margin-top:6px;letter-spacing:-.065em;line-height:.82;margin-left:-.04em}.nota h1 span{color:#A7CBAD}
   .nota .lema{font-size:24px;line-height:1.1;letter-spacing:-.02em;margin-top:14px;max-width:14ch}
-  .nota .recorrido{display:grid!important;grid-template-columns:1fr 1fr;gap:8px 16px;list-style:none;padding:0;margin:18px 0 0;counter-reset:paso;font-size:14px;font-weight:300}
-  .nota .recorrido li{counter-increment:paso;display:flex;flex-direction:column;gap:2px}
+  .nota .recorrido{display:grid!important;grid-template-columns:1fr;gap:0;list-style:none;padding:0;margin:20px 0 0;counter-reset:paso;font-size:15px;font-weight:300;border-top:1px solid rgba(242,237,227,.14)}
+  .nota .recorrido li{counter-increment:paso;display:grid;grid-template-columns:34px 1fr;align-items:baseline;padding:9px 0;border-bottom:1px solid rgba(242,237,227,.14)}
   .nota .recorrido li::before{content:"0" counter(paso);font-family:"Courier Prime","Courier New",monospace;font-size:11px;color:#A7CBAD}
   .nota .explica{color:#F2EDE3;font-size:12.5px;line-height:1.5;margin-top:14px}
-  .nota .botones{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
-  .nota .ver{display:inline-block;font:inherit;font-size:15px;font-weight:700;background:#F2EDE3;color:#0C1F13;border:0;border-radius:999px;padding:13px 22px;cursor:pointer}
+  .nota .botones{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+  .nota .ver{display:inline-flex;justify-content:space-between;align-items:center;gap:34px;font:inherit;font-size:15px;font-weight:600;background:rgba(242,237,227,.08);color:#F2EDE3;border:1px solid rgba(242,237,227,.55);border-radius:4px;padding:15px 18px;cursor:pointer;box-shadow:0 0 24px rgba(167,203,173,.25)}
+  .nota .ver::after{content:'→'}
+  .nota .son{display:none}
+  .nota .volver{border-radius:4px!important;border-color:rgba(242,237,227,.3)!important;padding:15px 18px!important;font-weight:600}
+  .nota .logo-pulso{margin-top:auto;padding-top:28px;display:flex;align-items:center;gap:10px;font-size:15px;color:#F2EDE3;opacity:.9}.nota .logo-pulso svg{width:44px;height:auto}
   .nota .son,.nota .volver{margin:0;color:#F2EDE3;border-color:rgba(242,237,227,.5);border-radius:999px;padding:12px 16px}
   .nota .son[aria-pressed="true"]{background:#A7CBAD;border-color:#A7CBAD;color:#0C1F13}
-  #son2{display:none!important}
-  body:not(.en-demo) .tabs,body:not(.en-demo) #aPortada{visibility:hidden}
+  #son2{display:block!important;right:96px!important}
+  body:not(.en-demo) .tabs,body:not(.en-demo) #aPortada,body:not(.en-demo) #son2{visibility:hidden}
 }
 @media (max-width:520px) and (max-height:720px){
-  .nota .explica{display:none}.nota h1{font-size:24vw}.nota .recorrido{margin-top:12px;gap:4px 16px}
+  .nota .explica{display:none}.nota .logo-pulso{padding-top:18px}.nota h1{font-size:24vw}.nota .recorrido{margin-top:12px;gap:4px 16px}
   #aPortada{display:block;position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 10px);z-index:20;background:rgba(10,26,16,.4);border:1px solid rgba(242,237,227,.3);color:#F2EDE3;border-radius:20px;font:600 12px var(--f);padding:6px 10px}
 }
 </style>
@@ -477,7 +483,7 @@ html.reticula body::after{content:"";position:fixed;top:0;bottom:0;left:max(40px
   <p class="lema"><b>Una bitácora que acompaña</b> sin estorbar.</p>
   <ol class="recorrido"><li>Abre tu día</li><li>Respira</li><li>Registra cómo amaneciste</li><li>Llena tus dimensiones</li><li>Cierra tu día</li></ol>
   <p class="explica">Un día completo en tus manos. En Herramientas están tu diario, la Brújula y el Mapa, fuera del estudio. Todo se toca; los datos son de Ana, inventados.</p>
-  <div class="botones"><button type="button" class="ver" id="ver">Ver la demo →</button><button type="button" class="son" id="son" aria-pressed="true">♥ Pulsos</button><a class="volver" href="../../">← Demos</a></div>
+  <div class="botones"><button type="button" class="ver" id="ver">Ver la demo</button><button type="button" class="son" id="son" aria-pressed="true">♥ Pulsos</button><a class="volver" href="../../">Volver</a></div>
 </div>
 
 <div class="tel"><div class="pant" id="pant">
@@ -986,6 +992,7 @@ html.reticula body::after{content:"";position:fixed;top:0;bottom:0;left:max(40px
       g.gain.setValueAtTime(0,t+p[0]);g.gain.linearRampToValueAtTime(p[1],t+p[0]+.012);g.gain.exponentialRampToValueAtTime(.0001,t+p[0]+.22);o.connect(g);g.connect(ac.destination);o.start(t+p[0]);o.stop(t+p[0]+.25)})}
   bs.forEach(function(b){if(b)b.addEventListener('click',function(e){e.stopPropagation();usado=true;enciende(!on)})});
   document.body.insertAdjacentHTML('beforeend','<button type="button" id="aPortada">‹ Pulso</button>');
+  (function(){var m=document.querySelector('.marca svg'),n=document.querySelector('.nota');if(m&&n){var d=document.createElement('div');d.className='logo-pulso';d.appendChild(m.cloneNode(true));d.insertAdjacentHTML('beforeend','<span>Pulso</span>');n.appendChild(d)}})();
   document.getElementById('ver').addEventListener('click',function(e){e.stopPropagation();document.body.classList.add('en-demo')});
   document.getElementById('aPortada').addEventListener('click',function(e){e.stopPropagation();document.body.classList.remove('en-demo')});
   // latidos encendidos siempre (Carlos, 9 dic): el primer toque en cualquier parte abre el audio; el botón los apaga
