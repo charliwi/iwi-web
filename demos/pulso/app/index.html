@@ -442,6 +442,30 @@ html.reticula body::after{content:"";position:fixed;top:0;bottom:0;left:max(40px
 }
 #son2{display:none;position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 10px);z-index:20;background:rgba(10,26,16,.4);border:1px solid rgba(242,237,227,.3);color:#F2EDE3;border-radius:20px;font:600 12px var(--f);padding:6px 10px}
 #son2[aria-pressed="true"]{border-color:#F2EDE3}
+/* celular: la presentación es la primera página; «Ver la demo» desliza a la app en pantalla completa (Carlos, 9 dic) */
+.ver,#aPortada{display:none}
+@media (max-width:520px){
+  .nota{display:flex!important;flex-direction:column;justify-content:flex-start;position:fixed;inset:0;z-index:9999;padding:calc(30px + env(safe-area-inset-top)) 26px calc(28px + env(safe-area-inset-bottom));overflow-y:auto;
+    background:radial-gradient(90% 70% at 70% 60%,#1F4029 0%,#0C1F13 60%,#06110A 100%);color:#F2EDE3;transition:transform .7s cubic-bezier(.65,0,.35,1),opacity .7s}
+  body.en-demo .nota{transform:translateY(-100%);opacity:0;pointer-events:none}
+  .nota .sello{color:#F2EDE3;font-size:15px}.nota .sello i{color:#A7CBAD;padding:0 .3em}
+  .nota h1{font-size:27vw;margin-top:6px;letter-spacing:-.065em;line-height:.82;margin-left:-.04em}.nota h1 span{color:#A7CBAD}
+  .nota .lema{font-size:24px;line-height:1.1;letter-spacing:-.02em;margin-top:14px;max-width:14ch}
+  .nota .recorrido{display:grid!important;grid-template-columns:1fr 1fr;gap:8px 16px;list-style:none;padding:0;margin:18px 0 0;counter-reset:paso;font-size:14px;font-weight:300}
+  .nota .recorrido li{counter-increment:paso;display:flex;flex-direction:column;gap:2px}
+  .nota .recorrido li::before{content:"0" counter(paso);font-family:"Courier Prime","Courier New",monospace;font-size:11px;color:#A7CBAD}
+  .nota .explica{color:#F2EDE3;font-size:12.5px;line-height:1.5;margin-top:14px}
+  .nota .botones{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+  .nota .ver{display:inline-block;font:inherit;font-size:15px;font-weight:700;background:#F2EDE3;color:#0C1F13;border:0;border-radius:999px;padding:13px 22px;cursor:pointer}
+  .nota .son,.nota .volver{margin:0;color:#F2EDE3;border-color:rgba(242,237,227,.5);border-radius:999px;padding:12px 16px}
+  .nota .son[aria-pressed="true"]{background:#A7CBAD;border-color:#A7CBAD;color:#0C1F13}
+  #son2{display:none!important}
+  body:not(.en-demo) .tabs,body:not(.en-demo) #aPortada{visibility:hidden}
+}
+@media (max-width:520px) and (max-height:720px){
+  .nota .explica{display:none}.nota h1{font-size:24vw}.nota .recorrido{margin-top:12px;gap:4px 16px}
+  #aPortada{display:block;position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 10px);z-index:20;background:rgba(10,26,16,.4);border:1px solid rgba(242,237,227,.3);color:#F2EDE3;border-radius:20px;font:600 12px var(--f);padding:6px 10px}
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime&display=swap">
 </head>
@@ -453,7 +477,7 @@ html.reticula body::after{content:"";position:fixed;top:0;bottom:0;left:max(40px
   <p class="lema"><b>Una bitácora que acompaña</b> sin estorbar.</p>
   <ol class="recorrido"><li>Abre tu día</li><li>Respira</li><li>Registra cómo amaneciste</li><li>Llena tus dimensiones</li><li>Cierra tu día</li></ol>
   <p class="explica">Un día completo en tus manos. En Herramientas están tu diario, la Brújula y el Mapa, fuera del estudio. Todo se toca; los datos son de Ana, inventados.</p>
-  <div class="botones"><button type="button" class="son" id="son" aria-pressed="true">♥ Pulsos</button><a class="volver" href="../../">← Demos</a></div>
+  <div class="botones"><button type="button" class="ver" id="ver">Ver la demo →</button><button type="button" class="son" id="son" aria-pressed="true">♥ Pulsos</button><a class="volver" href="../../">← Demos</a></div>
 </div>
 
 <div class="tel"><div class="pant" id="pant">
@@ -961,6 +985,9 @@ html.reticula body::after{content:"";position:fixed;top:0;bottom:0;left:max(40px
   function latido(){if(!on)return;var t=ac.currentTime;[[0,.17],[.2,.11]].forEach(function(p){var o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(74,t+p[0]);o.frequency.exponentialRampToValueAtTime(44,t+p[0]+.14);
       g.gain.setValueAtTime(0,t+p[0]);g.gain.linearRampToValueAtTime(p[1],t+p[0]+.012);g.gain.exponentialRampToValueAtTime(.0001,t+p[0]+.22);o.connect(g);g.connect(ac.destination);o.start(t+p[0]);o.stop(t+p[0]+.25)})}
   bs.forEach(function(b){if(b)b.addEventListener('click',function(e){e.stopPropagation();usado=true;enciende(!on)})});
+  document.body.insertAdjacentHTML('beforeend','<button type="button" id="aPortada">‹ Pulso</button>');
+  document.getElementById('ver').addEventListener('click',function(e){e.stopPropagation();document.body.classList.add('en-demo')});
+  document.getElementById('aPortada').addEventListener('click',function(e){e.stopPropagation();document.body.classList.remove('en-demo')});
   // latidos encendidos siempre (Carlos, 9 dic): el primer toque en cualquier parte abre el audio; el botón los apaga
   document.addEventListener('pointerdown',function(){if(!usado){usado=true;enciende(true)}},{once:true,capture:true});
   document.addEventListener('click',function(e){
