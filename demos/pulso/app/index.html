@@ -463,8 +463,8 @@ html.reticula body::after{content:"";position:fixed;top:0;bottom:0;left:max(40px
   .nota .son{display:none}
   .nota .volver{border-radius:4px!important;border-color:rgba(242,237,227,.3)!important;padding:12px 16px!important;font-weight:600}
   .nota .botones{align-items:flex-end;flex-wrap:nowrap}
-  /* corazón: base con la base de los botones, 10 % más grande y centrado entre el botón y la orilla de la pantalla (Carlos, 9 dic) */
-  .nota .logo-pulso{flex:1;align-self:flex-end;display:flex;justify-content:center;margin-right:-26px;margin-left:-10px;line-height:0;color:#F2EDE3}.nota .logo-pulso svg{display:block;margin-bottom:-3.5px;width:70px;height:auto;overflow:visible;animation:lateLogo 1.6s ease-in-out infinite;transform-origin:50% 100%}
+  /* corazón: la línea del electrocardiograma (y=92 de 160) sobre la base de los botones; late desde esa línea, 10 % más grande y centrado entre el botón y la orilla de la pantalla (Carlos, 9 dic) */
+  .nota .logo-pulso{flex:1;align-self:flex-end;display:flex;justify-content:center;margin-right:-26px;margin-left:-10px;line-height:0;color:#F2EDE3}.nota .logo-pulso svg{display:block;margin-bottom:-23.8px;width:70px;height:auto;overflow:visible;animation:lateLogo 1.6s ease-in-out infinite;transform-origin:50% 57.5%}
   @keyframes lateLogo{0%,40%,100%{transform:scale(1)}12%{transform:scale(1.09)}24%{transform:scale(1.03)}30%{transform:scale(1.07)}}
   .nota .son,.nota .volver{margin:0;color:#F2EDE3;border-color:rgba(242,237,227,.5);border-radius:999px;padding:12px 16px}
   .nota .son[aria-pressed="true"]{background:#A7CBAD;border-color:#A7CBAD;color:#0C1F13}
