@@ -454,15 +454,16 @@ html.reticula body::after{content:"";position:fixed;top:0;bottom:0;left:max(40px
   .nota h1{font-size:27vw;margin-top:6px;letter-spacing:-.065em;line-height:.82;margin-left:-.04em}.nota h1 span{color:#A7CBAD}
   .nota .lema{font-size:24px;line-height:1.1;letter-spacing:-.02em;margin-top:14px;max-width:14ch}
   .nota .recorrido{display:grid!important;grid-template-columns:1fr;gap:0;list-style:none;padding:0;margin:20px 0 0;counter-reset:paso;font-size:15px;font-weight:300;border-top:1px solid rgba(242,237,227,.14)}
-  .nota .recorrido li{counter-increment:paso;display:grid;grid-template-columns:34px 1fr;align-items:baseline;padding:9px 0;border-bottom:1px solid rgba(242,237,227,.14)}
-  .nota .recorrido li::before{content:"0" counter(paso);font-family:"Courier Prime","Courier New",monospace;font-size:11px;color:#A7CBAD}
+  .nota .recorrido li{counter-increment:paso;display:grid;grid-template-columns:42px 1fr;align-items:baseline;padding:9px 0;border-bottom:1px solid rgba(242,237,227,.14)}
+  .nota .recorrido li::before{content:"0" counter(paso);font-family:"Courier Prime","Courier New",monospace;font-size:15px;color:#A7CBAD;font-weight:700}
   .nota .explica{color:#F2EDE3;font-size:12.5px;line-height:1.5;margin-top:14px}
   .nota .botones{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
-  .nota .ver{display:inline-flex;justify-content:space-between;align-items:center;gap:34px;font:inherit;font-size:15px;font-weight:600;background:rgba(242,237,227,.08);color:#F2EDE3;border:1px solid rgba(242,237,227,.55);border-radius:4px;padding:15px 18px;cursor:pointer;box-shadow:0 0 24px rgba(167,203,173,.25)}
+  .nota .ver{display:inline-flex;justify-content:space-between;align-items:center;gap:14px;font:inherit;font-size:15px;font-weight:600;background:rgba(242,237,227,.08);color:#F2EDE3;border:1px solid rgba(242,237,227,.55);border-radius:4px;padding:12px 16px;cursor:pointer;box-shadow:0 0 24px rgba(167,203,173,.25)}
   .nota .ver::after{content:'→'}
   .nota .son{display:none}
-  .nota .volver{border-radius:4px!important;border-color:rgba(242,237,227,.3)!important;padding:15px 18px!important;font-weight:600}
-  .nota .logo-pulso{margin-top:auto;padding-top:28px;display:flex;align-items:center;gap:10px;font-size:15px;color:#F2EDE3;opacity:.9}.nota .logo-pulso svg{width:44px;height:auto}
+  .nota .volver{border-radius:4px!important;border-color:rgba(242,237,227,.3)!important;padding:12px 16px!important;font-weight:600}
+  .nota .logo-pulso{margin-top:auto;padding-top:28px;padding-bottom:14px;display:flex;align-items:center;justify-content:space-between;font-size:17px;color:#F2EDE3}.nota .logo-pulso svg{order:2;width:78px;height:auto;animation:lateLogo 1.6s ease-in-out infinite;transform-origin:50% 55%}
+  @keyframes lateLogo{0%,40%,100%{transform:scale(1)}12%{transform:scale(1.09)}24%{transform:scale(1.03)}30%{transform:scale(1.07)}}
   .nota .son,.nota .volver{margin:0;color:#F2EDE3;border-color:rgba(242,237,227,.5);border-radius:999px;padding:12px 16px}
   .nota .son[aria-pressed="true"]{background:#A7CBAD;border-color:#A7CBAD;color:#0C1F13}
   #son2{display:block!important;right:96px!important}
@@ -483,7 +484,7 @@ html.reticula body::after{content:"";position:fixed;top:0;bottom:0;left:max(40px
   <p class="lema"><b>Una bitácora que acompaña</b> sin estorbar.</p>
   <ol class="recorrido"><li>Abre tu día</li><li>Respira</li><li>Registra cómo amaneciste</li><li>Llena tus dimensiones</li><li>Cierra tu día</li></ol>
   <p class="explica">Un día completo en tus manos. En Herramientas están tu diario, la Brújula y el Mapa, fuera del estudio. Todo se toca; los datos son de Ana, inventados.</p>
-  <div class="botones"><button type="button" class="ver" id="ver">Ver la demo</button><button type="button" class="son" id="son" aria-pressed="true">♥ Pulsos</button><a class="volver" href="../../">Volver</a></div>
+  <div class="botones"><a class="volver" href="../../">Volver</a><button type="button" class="ver" id="ver">Ver la demo</button><button type="button" class="son" id="son" aria-pressed="true">♥ Pulsos</button></div>
 </div>
 
 <div class="tel"><div class="pant" id="pant">
@@ -1059,7 +1060,7 @@ html.reticula body::after{content:"";position:fixed;top:0;bottom:0;left:max(40px
   .tel.vivo #fA{position:relative;border-radius:16px;animation:llama 2.4s ease-in-out infinite}
   @keyframes llama{0%,100%{background:transparent;box-shadow:none}50%{background:rgba(167,203,173,.10);box-shadow:0 0 0 1px rgba(167,203,173,.35),0 0 26px rgba(167,203,173,.25)}}
 }
-@media (prefers-reduced-motion:reduce){.tel.vivo,.tel.vivo #fA{animation:none}}
+@media (prefers-reduced-motion:reduce){.tel.vivo,.tel.vivo #fA,.nota .logo-pulso svg{animation:none}}
 </style>
 <script>(function(){var t=document.querySelector('.tel');if(!t)return;t.classList.add('vivo');
   t.addEventListener('pointerdown',function(){t.classList.remove('vivo')},{once:true})})();</script>
